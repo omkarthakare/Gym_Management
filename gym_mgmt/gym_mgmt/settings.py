@@ -5,6 +5,10 @@ Django settings for gym_mgmt project.
 
 from pathlib import Path
 from decouple import config
+import pymysql
+# from decouple import config
+
+pymysql.install_as_MySQLdb()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -68,10 +72,16 @@ WSGI_APPLICATION = 'gym_mgmt.wsgi.application'
 
 
 # DATABASE
+
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': config('DB_NAME'),
+        'USER': config('DB_USER'),
+        'PASSWORD': config('DB_PASSWORD'),
+        'HOST': config('DB_HOST'),
+        'PORT': config('DB_PORT', default='3306'),
     }
 }
 
