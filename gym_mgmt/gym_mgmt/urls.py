@@ -1,10 +1,10 @@
 
 from django.contrib import admin
 from django.urls import path, include
-from django.http import HttpResponse
+from django.views.generic import RedirectView
 
 urlpatterns = [
-    path('', lambda request: HttpResponse("Gym Management System is Running!")),
+    path('', RedirectView.as_view(url='/members/', permanent=False)),
 
     path('admin/', admin.site.urls),
     path('members/', include('members.urls')),
