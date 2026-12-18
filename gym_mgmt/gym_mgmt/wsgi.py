@@ -19,3 +19,8 @@ os.environ.setdefault(
 from django.core.wsgi import get_wsgi_application
 
 application = get_wsgi_application()
+
+from django.conf import settings
+
+print("DJANGO SETTINGS:", os.environ.get("DJANGO_SETTINGS_MODULE"))
+print("DATABASE ENGINE:", settings.DATABASES['default']['ENGINE'])
