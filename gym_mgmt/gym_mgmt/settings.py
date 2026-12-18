@@ -3,14 +3,17 @@
 Django settings for gym_mgmt project.
 """
 
+import os
 from pathlib import Path
-from decouple import config
-
-# from decouple import config
+from decouple import Config, RepositoryEnv
 
 
-
+# BASE DIRECTORY
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+# LOAD ENVIRONMENT VARIABLES
+config = Config(RepositoryEnv(str(BASE_DIR / '.env')))
 
 
 # SECURITY
@@ -71,17 +74,24 @@ TEMPLATES = [
 WSGI_APPLICATION = 'gym_mgmt.wsgi.application'
 
 
-# DATABASE
+# DATABASE - SUPABASE POSTGRESQL
 DATABASES = {
-
     'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': config('DB_NAME'),
+        'USER': config('DB_USER'),
+        'PASSWORD': config('DB_PASSWORD'),
+        'HOST': config('DB_HOST'),
+        'PORT': config('DB_PORT', default=5432, cast=int),
 
-        'ENGINE': 'django.db.backends.sqlite3',
+        'CONN_MAX_AGE': 0,
+        'DISABLE_SERVER_SIDE_CURSORS': True,
 
-        'NAME': BASE_DIR / 'db.sqlite3',
-
+        'OPTIONS': {
+            'sslmode': 'require',
+            'prepare_threshold': None,
+        },
     }
-
 }
 
 
