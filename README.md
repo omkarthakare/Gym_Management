@@ -1,33 +1,38 @@
-# Cafe Management System
+# Gym Management System
 
-**Live Demo:** [https://cafemanagement-iota.vercel.app/](https://cafemanagement-iota.vercel.app/)  
-*(Click the link above to open the deployed project.)*
+**Live Demo:** [https://gym-management-omega-five.vercel.app/](https://gym-management-omega-five.vercel.app/)  
+*(Click here to redirect to the deployed project.)*
 
-A Django-based web application for managing cafe operations, deployed on Vercel.
+A Django web application for managing gym memberships, member details, membership durations, and personal trainer selections.
+
+## Features
+- Track member information (name, age, city)
+- Manage membership durations: **Monthly**, **Quarterly**, **Half-Yearly**, and **Annual**
+- Personal trainer selection and assignment
+- Responsive UI built with Bootstrap
 
 ## Tech Stack
-- **Backend:** Python, Django
+- **Backend:** Python 3.15, Django 6.1
+- **Frontend:** HTML, CSS, Bootstrap
 - **Database:** SQLite3
 - **Deployment:** Vercel
 
 ## Project Structure
 ```text
-cafemanagement/
-├── cafe/             # Core cafe application
-├── cafe_mgmt/        # Project settings & configuration
-├── .env.example      # Environment variable template
-├── build_files.sh    # Vercel build script
+gym_mgmt/
+├── members/          # Member management app
+├── gym_mgmt/         # Project settings & configuration
+├── db.sqlite3        # SQLite database (local)
 ├── manage.py         # Django management script
-├── requirements.txt  # Python dependencies
-└── vercel.json       # Vercel deployment config
+└── requirements.txt  # Python dependencies
 ```
 
 ## Local Setup
 
 1. **Clone the repository**
    ```bash
-   git clone [https://github.com/omkarthakare/cafemanagement.git](https://github.com/omkarthakare/cafemanagement.git)
-   cd cafemanagement
+   git clone [https://github.com/omkarthakare/gym_mgmt.git](https://github.com/omkarthakare/gym_mgmt.git)
+   cd gym_mgmt
    ```
 
 2. **Create and activate a virtual environment**
@@ -44,10 +49,7 @@ cafemanagement/
    pip install -r requirements.txt
    ```
 
-4. **Configure environment variables**
-   Copy `.env.example` to `.env` and fill in your values.
-
-5. **Run migrations and start the server**
+4. **Run migrations and start the server**
    ```bash
    python manage.py migrate
    python manage.py runserver
