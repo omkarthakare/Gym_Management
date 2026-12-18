@@ -5,7 +5,7 @@ Django settings for gym_mgmt project.
 
 import os
 from pathlib import Path
-from decouple import Config, RepositoryEnv
+from decouple import config
 
 
 # BASE DIRECTORY
@@ -13,7 +13,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # LOAD ENVIRONMENT VARIABLES
-config = Config(RepositoryEnv(str(BASE_DIR / '.env')))
+# config = Config(RepositoryEnv(str(BASE_DIR / '.env')))
 
 
 # SECURITY
