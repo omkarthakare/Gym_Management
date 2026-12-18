@@ -75,6 +75,8 @@ WSGI_APPLICATION = 'gym_mgmt.wsgi.application'
 
 
 # DATABASE - SUPABASE POSTGRESQL
+
+# DATABASE - SUPABASE POSTGRESQL
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
@@ -83,16 +85,15 @@ DATABASES = {
         'PASSWORD': config('DB_PASSWORD'),
         'HOST': config('DB_HOST'),
         'PORT': config('DB_PORT', default=5432, cast=int),
-
         'CONN_MAX_AGE': 0,
         'DISABLE_SERVER_SIDE_CURSORS': True,
-
         'OPTIONS': {
             'sslmode': 'require',
             'prepare_threshold': None,
         },
     }
 }
+
 
 
 # PASSWORD VALIDATION
